@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
+
 
 const QUOTE_EMAIL = 'sto9estudio@gmail.com';
 const STORAGE_KEY = 'carved_stone_studio_quote_cart_v1';
