@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 
-
 const QUOTE_EMAIL = 'sto9estudio@gmail.com';
 const STORAGE_KEY = 'carved_stone_studio_quote_cart_v1';
 
@@ -236,43 +235,11 @@ function FallbackCatalogApp() {
   );
 }
 
-function RootEntry() {
-  const [ExternalApp, setExternalApp] = useState<React.ComponentType | null>(null);
-  const [checkedApp, setCheckedApp] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    import('./App')
-      .then((mod) => {
-        if (active && mod?.default) {
-          setExternalApp(() => mod.default);
-        }
-      })
-      .catch(() => {
-        // FallbackCatalogApp handles rendering when ./App is absent
-      })
-      .finally(() => {
-        if (active) setCheckedApp(true);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  if (ExternalApp) {
-    return <ExternalApp />;
-  }
-  if (!checkedApp) {
-    return null;
-  }
-  return <FallbackCatalogApp />;
-}
-
 const rootEl = document.getElementById('root');
 if (rootEl) {
   ReactDOM.createRoot(rootEl).render(
     <React.StrictMode>
-      <RootEntry />
+      <FallbackCatalogApp />
     </React.StrictMode>
   );
 }
